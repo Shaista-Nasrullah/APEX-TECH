@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIS Collaboration Hub</title>
+    <style>
+        /* Import Futuristic Font */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+        /* --- Color variables (non-invasive: change once, applied everywhere) --- */
+        :root{
+          --bg-900: #000000;                /* primary page black */
+          --bg-880: #0b0b0d;                /* subtle variant */
+          --bg-accent: #001f2d;             /* deep cool accent for subtle depth */
+          --text: #f3f4f6;                  /* brighter body text for clarity */
+          --text-strong: #ffffff;           /* pure white for strong headings */
+          --muted: hsl(210 10% 70%);        /* slightly saturated muted color */
+          --accent: #00d4ff;                /* cyan accent kept from your glows */
+          --glass-border: rgba(255,255,255,0.45);
+          --glass-border-strong: rgba(255,255,255,0.75);
+          --shadow-dark: rgba(0,0,0,0.75);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* GIS Collaboration Page */
+        .gis-collaboration-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #07090b 0%, #0b0d10 25%, #0a0c0f 50%, #101418 75%, #0a0c0f 100%);
+            font-family: 'Rajdhani', 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            position: relative;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-smooth: always;
+            color-scheme: dark;
+            color: var(--text);
+        }
+
+        /* reduce overall heavy dark radial overlays (they were muting vibrance) */
+        .gis-collaboration-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(0, 0, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 0, 0, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Collaboration Navigation */
+        .gis-collaboration-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(2,6,10,0.94) 0%, rgba(6,8,10,0.90) 50%, rgba(2,6,10,0.94) 100%);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 4px 20px var(--shadow-dark), 0 0 12px rgba(0,0,0,0.45);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .gis-collaboration-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        .gis-collaboration-logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+        }
+
+        .gis-collaboration-logo-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .gis-collaboration-logo-img { 
+            width: 40px; 
+            height: 40px; 
+            object-fit: contain; 
+        }
+
+        .gis-collaboration-logo-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-strong);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .gis-collaboration-nav-list { 
+            display: flex; 
+            list-style: none; 
+            margin: 0; 
+            padding: 0; 
+            gap: 2rem; 
+        }
+        
+        .gis-collaboration-nav-item { 
+            position: relative; 
+        }
+
+        .gis-collaboration-nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gis-collaboration-nav-link:hover {
+            color: var(--text-strong);
+            background: linear-gradient(135deg, rgba(3,6,8,0.84) 0%, rgba(10, 12, 14, 0.7) 50%, rgba(3,6,8,0.84) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+        }
+
+        .gis-collaboration-nav-link.active {
+            color: var(--text-strong);
+            background: linear-gradient(135deg, rgba(4,8,10,0.92) 0%, rgba(18,18,20,0.78) 50%, rgba(4,8,10,0.92) 100%);
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.68);
+        }
+
+        .gis-collaboration-nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: var(--text);
+            border-radius: 50%;
+        }
+
+        /* Page container & title */
+        .gis-collaboration-page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 5rem;
+        }
+
+        .gis-collaboration-page-content { 
+            text-align: center; 
+        }
+        
+        .gis-collaboration-page-content > * + * { 
+            margin-top: 0.75rem; 
+        }
+
+        /* Main grid spacing */
+        .gis-collaboration-main-content { 
+            gap: 3rem; 
+            margin-top: 2rem; 
+        }
+        
+        .gis-collaboration-main-content + .gis-collaboration-main-content { 
+            margin-top: 6rem; 
+        }
+
+        /* Section vertical spacing - enhanced spacing between sections */
+        .gis-collaboration-section-2 { 
+            margin-top: 12rem; 
+        }
+        
+        .gis-collaboration-section-3 { 
+            margin-top: 12rem; 
+        }
+
+        /* Left text stack spacing */
+        .gis-collaboration-left > * + * { 
+            margin-top: 1rem; 
+        }
+        
+        .gis-collaboration-right { 
+            gap: 2rem; 
+        }
+
+        .gis-collaboration-page-title {
+            font-family: 'Orbitron', monospace;
+            color: var(--text-strong);
+            font-size: 3.6rem;
+            margin: 0 0 1.5rem 0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        /* divider sharpened with a slightly stronger center color */
+        .gis-collaboration-divider {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(230,247,255,0.42), rgba(230,247,255,0.95), rgba(230,247,255,0.42), transparent);
+            margin: 0 auto 3rem;
+            max-width: 95%;
+            border-radius: 2px;
+        }
+
+        /* Main content grid */
+        .gis-collaboration-main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        /* Left side text content */
+        .gis-collaboration-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .gis-collaboration-section-title {
+            font-family: 'Orbitron', monospace;
+            color: var(--text-strong);
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gis-collaboration-description {
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Right side content */
+        .gis-collaboration-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Video/Image container */
+        .gis-collaboration-video {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gis-collaboration-main-video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gis-video-title-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 1.5rem;
+            color: var(--text-strong);
+        }
+
+        .gis-video-title-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Thumbnails */
+        .gis-collaboration-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .gis-collaboration-thumb-container {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .gis-collaboration-thumb-container:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .gis-collaboration-thumb-container.active {
+            border-color: var(--accent);
+        }
+
+        .gis-collaboration-thumb {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gis-collaboration-thumb-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: var(--text-strong);
+            padding: 0.5rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Image containers */
+        .gis-collaboration-main-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gis-collaboration-large-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gis-collaboration-small-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .gis-collaboration-small-thumb {
+            width: 100%;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gis-collaboration-small-thumb:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .gis-collaboration-main-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .gis-collaboration-page-title {
+                font-size: 2.5rem;
+            }
+            
+            .gis-collaboration-section-title {
+                font-size: 1.5rem;
+            }
+            
+            .gis-collaboration-nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .gis-collaboration-nav-list {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gis-collaboration-page-title {
+                font-size: 2rem;
+            }
+            
+            .gis-collaboration-section-title {
+                font-size: 1.2rem;
+            }
+            
+            .gis-collaboration-nav-list {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gis-collaboration-page">
+        <!-- Collaboration Navigation -->
+        <nav class="gis-collaboration-nav">
+            <div class="gis-collaboration-nav-container">
+                <div class="gis-collaboration-logo">
+                    <a href="/gis" class="gis-collaboration-logo-link">
+                        <img src="/gishub.png" alt="GIS Collaboration" class="gis-collaboration-logo-img" />
+                        <span class="gis-collaboration-logo-text">GIS COLLABORATION</span>
+                    </a>
+                </div>
+                
+                <ul class="gis-collaboration-nav-list">
+                    <li class="gis-collaboration-nav-item">
+                        <a href="/" class="gis-collaboration-nav-link">Home</a>
+                    </li>
+                    <li class="gis-collaboration-nav-item">
+                        <a href="/gis" class="gis-collaboration-nav-link">GIS Hub</a>
+                    </li>
+                    <li class="gis-collaboration-nav-item">
+                        <a href="/gis/collaboration" class="gis-collaboration-nav-link active">Collaboration</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Collaboration Content -->
+        <div class="gis-collaboration-page-container">
+            <div class="gis-collaboration-page-content">
+                <h1 class="gis-collaboration-page-title">GIS Collaboration Hub</h1>
+                <hr class="gis-collaboration-divider" />
+                
+                <div class="gis-collaboration-main-content">
+                    <div class="gis-collaboration-left">
+                        <h2 class="gis-collaboration-section-title">Real-time GIS Collaboration Platform - Advanced Spatial Data Sharing</h2>
+                        <p class="gis-collaboration-description">
+                            Our comprehensive GIS Collaboration Platform enables seamless real-time spatial data sharing across organizations, delivering powerful tools for collaborative mapping, analysis, and decision-making. The platform integrates advanced security protocols, multi-user workspaces, and cloud-based synchronization to facilitate enterprise-level geographic information system collaboration.
+                        </p>
+                    </div>
+                    
+                    <div class="gis-collaboration-right">
+                        <div class="gis-collaboration-video">
+                            <img src="/GIS PLATFORM.jpg" alt="GIS Collaboration Platform" class="gis-collaboration-main-video" />
+                            <div class="gis-video-title-overlay">
+                                <span class="gis-video-title-text">GIS Collaboration Platform</span>
+                            </div>
+                        </div>
+                        
+                        <div class="gis-collaboration-thumbnails">
+                            <div class="gis-collaboration-thumb-container active">
+                                <img src="/GIS PLATFORM.jpg" alt="Collaboration Platform" class="gis-collaboration-thumb" />
+                                <span class="gis-collaboration-thumb-label">Platform</span>
+                            </div>
+                            <div class="gis-collaboration-thumb-container">
+                                <img src="/MAPPING SUITE.jpg" alt="Mapping Suite" class="gis-collaboration-thumb" />
+                                <span class="gis-collaboration-thumb-label">Mapping</span>
+                            </div>
+                            <div class="gis-collaboration-thumb-container">
+                                <img src="/GEO ANALYTICS.jpg" alt="Geo Analytics" class="gis-collaboration-thumb" />
+                                <span class="gis-collaboration-thumb-label">Analytics</span>
+                            </div>
+                            <div class="gis-collaboration-thumb-container">
+                                <img src="/SATELLITE TRACKING.jpg" alt="Satellite Tracking" class="gis-collaboration-thumb" />
+                                <span class="gis-collaboration-thumb-label">Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Second Collaboration Section -->
+                <div class="gis-collaboration-main-content gis-collaboration-section-2">
+                    <div class="gis-collaboration-left gis-collaboration-images-left">
+                        <div class="gis-collaboration-main-image">
+                            <img src="/MAPPING SUITE.jpg" alt="Collaborative Mapping Interface" class="gis-collaboration-large-img" />
+                        </div>
+                        
+                        <div class="gis-collaboration-small-thumbnails">
+                            <img src="/GEO ANALYTICS.jpg" alt="Analytics Dashboard" class="gis-collaboration-small-thumb" />
+                            <img src="/SATELLITE TRACKING.jpg" alt="Tracking System" class="gis-collaboration-small-thumb" />
+                            <img src="/GIS PLATFORM.jpg" alt="Platform Overview" class="gis-collaboration-small-thumb" />
+                        </div>
+                    </div>
+                    
+                    <div class="gis-collaboration-right gis-collaboration-text-right">
+                        <h2 class="gis-collaboration-section-title">Collaborative Mapping Workspaces - Professional Team Coordination</h2>
+                        <p class="gis-collaboration-description">
+                            Our Collaborative Mapping Workspaces provide enterprise-grade tools for multi-user GIS project coordination, featuring real-time editing capabilities, version control, and advanced permission management. Teams can simultaneously work on complex spatial projects, share insights, and maintain data integrity across distributed environments.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Third Collaboration Section -->
+                <div class="gis-collaboration-main-content gis-collaboration-section-3">
+                    <div class="gis-collaboration-left gis-collaboration-text-left">
+                        <h2 class="gis-collaboration-section-title">Enterprise GIS Network - Global Collaboration Infrastructure</h2>
+                        <p class="gis-collaboration-description">
+                            Our Enterprise GIS Network connects organizations worldwide through a secure, scalable collaboration infrastructure. The platform supports cross-organizational data sharing, joint research initiatives, and collaborative spatial analysis projects, enabling global partnerships in geographic information system development and innovation.
+                        </p>
+                    </div>
+                    
+                    <div class="gis-collaboration-right gis-collaboration-images-right">
+                        <div class="gis-collaboration-main-image">
+                            <img src="/SATELLITE TRACKING.jpg" alt="Enterprise Network Operations" class="gis-collaboration-large-img" />
+                        </div>
+                        
+                        <div class="gis-collaboration-small-thumbnails">
+                            <img src="/GEO ANALYTICS.jpg" alt="Network Analytics" class="gis-collaboration-small-thumb" />
+                            <img src="/GIS PLATFORM.jpg" alt="Platform Architecture" class="gis-collaboration-small-thumb" />
+                            <img src="/MAPPING SUITE.jpg" alt="Mapping Tools" class="gis-collaboration-small-thumb" />
+                            <img src="/SATELLITE TRACKING.jpg" alt="Network Systems" class="gis-collaboration-small-thumb" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Thumbnail click functionality
+        function handleThumbnailClick(index) {
+            // Remove active class from all thumbnails
+            document.querySelectorAll('.gis-collaboration-thumb-container').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            
+            // Add active class to clicked thumbnail
+            document.querySelectorAll('.gis-collaboration-thumb-container')[index].classList.add('active');
+            
+            // Update main image/video
+            const images = ['/GIS PLATFORM.jpg', '/MAPPING SUITE.jpg', '/GEO ANALYTICS.jpg', '/SATELLITE TRACKING.jpg'];
+            const titles = ['GIS Collaboration Platform', 'Mapping Suite', 'Geo Analytics', 'Satellite Tracking'];
+            
+            const mainVideo = document.querySelector('.gis-collaboration-main-video');
+            const titleText = document.querySelector('.gis-video-title-text');
+            
+            if (mainVideo && titleText) {
+                mainVideo.src = images[index];
+                titleText.textContent = titles[index];
+            }
+        }
+
+        // Add click handlers to thumbnails
+        document.addEventListener('DOMContentLoaded', function() {
+            const thumbnails = document.querySelectorAll('.gis-collaboration-thumb-container');
+            thumbnails.forEach((thumb, index) => {
+                thumb.addEventListener('click', () => handleThumbnailClick(index));
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

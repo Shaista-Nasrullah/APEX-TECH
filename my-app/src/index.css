@@ -1,0 +1,50 @@
+/* Import Inter font to align with clean, modern look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Base */
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000000;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+:root {
+  --heading-color: #ffffff;
+  --body-color: #d1d5db;
+  --link-color: #ffffff;
+}
+
+/* Global text clarity (applies site-wide) */
+html, body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove glow/strokes globally to achieve clean, crisp text */
+*, *::before, *::after {
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+
+/* Headings and paragraphs - clean white headings, soft gray body */
+h1, h2, h3, h4, h5, h6 { color: var(--heading-color); }
+
+p, li, small, label, .section-sub { color: var(--body-color); }
+
+/* Links default to bright white; no underline */
+a { color: var(--link-color); text-decoration: none; }
+a:hover, a:focus { color: var(--link-color); text-decoration: none; }
+
+/* Paragraph defaults for crisp readability across pages */
+p { line-height: 1.75; }
+
+/* Utilities (kept minimal, no glows) */
+.text-bright { color: var(--heading-color) !important; }
+.text-soft { color: var(--body-color) !important; }
+.text-cta { color: var(--heading-color) !important; }

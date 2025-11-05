@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Apex Tech globe mark">
+  <defs>
+    <style>
+      .stroke { stroke: #c7c9cf; }
+      .soft { opacity: 0.9; }
+    </style>
+  </defs>
+  <!-- Wireframe globe with orbit arcs and nodes (transparent background) -->
+  <g transform="translate(128,118)">
+    <circle r="64" fill="none" class="stroke" stroke-width="6"/>
+    <!-- latitude arcs -->
+    <path d="M-60,-20 C-20,-10, 20,-10, 60,-20" fill="none" class="stroke soft" stroke-width="4"/>
+    <path d="M-60,0 C-20,12, 20,12, 60,0" fill="none" class="stroke soft" stroke-width="4"/>
+    <path d="M-55,20 C-18,30, 18,30, 55,20" fill="none" class="stroke soft" stroke-width="3.5"/>
+    <!-- longitude arcs -->
+    <path d="M0,-62 C-14,-30,-14,30,0,62" fill="none" class="stroke soft" stroke-width="4"/>
+    <path d="M20,-58 C8,-30,8,30,20,58" fill="none" class="stroke soft" stroke-width="3.5"/>
+    <path d="M-20,-58 C-8,-30,-8,30,-20,58" fill="none" class="stroke soft" stroke-width="3.5"/>
+    <!-- diagonal arcs -->
+    <path d="M-50,-40 C-20,-10, 20,10, 50,40" fill="none" class="stroke soft" stroke-width="3.5"/>
+    <path d="M50,-40 C20,-10, -20,10, -50,40" fill="none" class="stroke soft" stroke-width="3.5"/>
+    <!-- nodes -->
+    <g fill="#c7c9cf">
+      <circle r="4.5" cx="-40" cy="-36"/>
+      <circle r="4.5" cx="-54" cy="-2"/>
+      <circle r="4.5" cx="-28" cy="28"/>
+      <circle r="4.5" cx="0" cy="-44"/>
+      <circle r="4.5" cx="26" cy="30"/>
+      <circle r="4.5" cx="52" cy="-4"/>
+      <circle r="4.5" cx="38" cy="-34"/>
+    </g>
+  </g>
+</svg>
+
+

@@ -1,0 +1,522 @@
+/* Cyber Collaboration Page Styles */
+.cyber-collaboration {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.cyber-collaboration.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Background Effects */
+.cyber-collab-bg-effects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cyber-collab-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(0, 212, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(0, 212, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(0, 212, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(0, 212, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 160px 30px, rgba(0, 212, 255, 0.2), transparent);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: cyber-collab-float 20s linear infinite;
+}
+
+.cyber-collab-network-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(45deg, transparent 48%, rgba(0, 212, 255, 0.1) 49%, rgba(0, 212, 255, 0.1) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(0, 212, 255, 0.1) 49%, rgba(0, 212, 255, 0.1) 51%, transparent 52%);
+  background-size: 100px 100px;
+  animation: cyber-collab-network 15s linear infinite;
+}
+
+@keyframes cyber-collab-float {
+  0% { transform: translateY(0px) translateX(0px); }
+  33% { transform: translateY(-30px) translateX(30px); }
+  66% { transform: translateY(30px) translateX(-30px); }
+  100% { transform: translateY(0px) translateX(0px); }
+}
+
+@keyframes cyber-collab-network {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(100px); }
+}
+
+/* Header */
+.cyber-collab-header {
+  position: relative;
+  z-index: 10;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.cyber-collab-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cyber-collab-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.cyber-collab-gear-icon {
+  font-size: 24px;
+  color: #00d4ff;
+}
+
+.cyber-collab-logo-text {
+  letter-spacing: 0.5px;
+}
+
+.cyber-collab-nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.cyber-collab-nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.cyber-collab-nav-link:hover {
+  color: #00d4ff;
+}
+
+.cyber-collab-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #00d4ff;
+  transition: width 0.3s ease;
+}
+
+.cyber-collab-nav-link:hover::after {
+  width: 100%;
+}
+
+/* Main Content */
+.cyber-collab-main {
+  position: relative;
+  z-index: 5;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.cyber-collab-hero {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.cyber-collab-title {
+  font-size: 4rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cyber-collab-title-blue {
+  color: #00d4ff;
+}
+
+.cyber-collab-title-white {
+  color: #ffffff;
+}
+
+.cyber-collab-subtitle {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: 60px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* World Map Graphic */
+.cyber-collab-world-map {
+  position: relative;
+  width: 600px;
+  height: 300px;
+  margin: 0 auto 60px;
+  background: rgba(0, 212, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.cyber-collab-map-dots {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.cyber-collab-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #00d4ff;
+  border-radius: 50%;
+  animation: cyber-collab-pulse 2s ease-in-out infinite;
+}
+
+@keyframes cyber-collab-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.cyber-collab-connection-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.cyber-collab-line {
+  position: absolute;
+  width: 2px;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, #00d4ff, transparent);
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+  animation: cyber-collab-rotate 8s linear infinite;
+}
+
+@keyframes cyber-collab-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Interactive Circle Graphic */
+.cyber-collab-circle-graphic {
+  margin: 60px auto;
+  width: 200px;
+  height: 200px;
+  position: relative;
+}
+
+.cyber-collab-circle-outer {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed rgba(0, 212, 255, 0.5);
+  border-radius: 50%;
+  position: relative;
+  animation: cyber-collab-spin 20s linear infinite;
+}
+
+.cyber-collab-circle-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+}
+
+.cyber-collab-circle-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #00d4ff;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+}
+
+.cyber-collab-circle-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  color: #00d4ff;
+  font-weight: 600;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@keyframes cyber-collab-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Call to Action Button */
+.cyber-collab-cta {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+  color: #ffffff;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+}
+
+.cyber-collab-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(0, 212, 255, 0.4);
+  background: linear-gradient(135deg, #00e6ff 0%, #00aadd 100%);
+}
+
+.cyber-collab-tagline {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* Features Section */
+.cyber-collab-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  margin-top: 80px;
+}
+
+.cyber-collab-feature {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(0, 212, 255, 0.05);
+  border-radius: 15px;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.cyber-collab-feature:hover {
+  transform: translateY(-5px);
+  background: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.2);
+}
+
+.cyber-collab-feature-icon {
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  color: #00d4ff;
+}
+
+.cyber-collab-satellite-icon,
+.cyber-collab-gear-icon,
+.cyber-collab-chart-icon {
+  display: inline-block;
+  animation: cyber-collab-bounce 2s ease-in-out infinite;
+}
+
+@keyframes cyber-collab-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.cyber-collab-feature-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cyber-collab-feature-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Footer */
+.cyber-collab-footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(0, 212, 255, 0.2);
+  padding: 40px 0;
+  margin-top: 80px;
+}
+
+.cyber-collab-footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.cyber-collab-footer-left {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.cyber-collab-footer-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cyber-collab-footer-link:hover {
+  color: #00d4ff;
+}
+
+.cyber-collab-diamond {
+  color: #00d4ff;
+  font-size: 1.2rem;
+}
+
+.cyber-collab-footer-center {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.cyber-collab-partner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.cyber-collab-globe-icon,
+.cyber-collab-wave-icon {
+  font-size: 1.5rem;
+  color: #00d4ff;
+}
+
+.cyber-collab-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cyber-collab-footer-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cyber-collab-square-icon {
+  color: #00d4ff;
+  font-size: 1rem;
+}
+
+.cyber-collab-social {
+  display: flex;
+  gap: 15px;
+}
+
+.cyber-collab-social-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.cyber-collab-social-link:hover {
+  color: #00d4ff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cyber-collab-title {
+    font-size: 2.5rem;
+  }
+  
+  .cyber-collab-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .cyber-collab-world-map {
+    width: 100%;
+    max-width: 400px;
+    height: 200px;
+  }
+  
+  .cyber-collab-features {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .cyber-collab-footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .cyber-collab-nav-links {
+    gap: 20px;
+  }
+  
+  .cyber-collab-footer-left,
+  .cyber-collab-footer-center {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cyber-collab-title {
+    font-size: 2rem;
+  }
+  
+  .cyber-collab-nav {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .cyber-collab-nav-links {
+    gap: 15px;
+  }
+  
+  .cyber-collab-cta {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}
